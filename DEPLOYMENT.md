@@ -1,160 +1,160 @@
-# GitHub Actions 部署指南
+# GitHub Actions Deployment Guide
 
-本项目提供了多种部署方案，可以通过 GitHub Actions 自动部署到不同的平台。
+This project provides multiple deployment solutions that can be automatically deployed to different platforms via GitHub Actions.
 
-## 📋 部署选项
+## 📋 Deployment Options
 
-### 1. **Heroku 部署**
-- **文件**: `.github/workflows/deploy-heroku.yml`
-- **特点**: 经典的 PaaS 平台，支持 Node.js 应用
-- **配置步骤**:
-  1. 在 Heroku 创建应用
-  2. 在 GitHub 仓库设置中添加以下 Secrets:
-     - `HEROKU_API_KEY`: Heroku API 密钥
-     - `HEROKU_APP_NAME`: Heroku 应用名称
-     - `HEROKU_EMAIL`: Heroku 账户邮箱
+### 1. **Heroku Deployment**
+- **File**: `.github/workflows/deploy-heroku.yml`
+- **Features**: Classic PaaS platform, supports Node.js applications
+- **Configuration Steps**:
+  1. Create an app on Heroku
+  2. Add the following Secrets in GitHub repository settings:
+     - `HEROKU_API_KEY`: Heroku API key
+     - `HEROKU_APP_NAME`: Heroku app name
+     - `HEROKU_EMAIL`: Heroku account email
 
-### 2. **Railway 部署**
-- **文件**: `.github/workflows/deploy-railway.yml`
-- **特点**: 现代化的 PaaS 平台，部署简单快速
-- **配置步骤**:
-  1. 在 Railway 创建项目和服务
-  2. 在 GitHub 仓库设置中添加以下 Secrets:
-     - `RAILWAY_TOKEN`: Railway API 令牌
-     - `RAILWAY_SERVICE_ID`: Railway 服务 ID
+### 2. **Railway Deployment**
+- **File**: `.github/workflows/deploy-railway.yml`
+- **Features**: Modern PaaS platform, simple and fast deployment
+- **Configuration Steps**:
+  1. Create project and service on Railway
+  2. Add the following Secrets in GitHub repository settings:
+     - `RAILWAY_TOKEN`: Railway API token
+     - `RAILWAY_SERVICE_ID`: Railway service ID
 
-### 3. **Render 部署**
-- **文件**: `.github/workflows/deploy-render.yml`
-- **特点**: 免费额度充足，支持持久化数据库
-- **配置步骤**:
-  1. 在 Render 创建 Web Service
-  2. 在 GitHub 仓库设置中添加以下 Secrets:
-     - `RENDER_API_KEY`: Render API 密钥
-     - `RENDER_SERVICE_ID`: Render 服务 ID
+### 3. **Render Deployment**
+- **File**: `.github/workflows/deploy-render.yml`
+- **Features**: Generous free tier, supports persistent databases
+- **Configuration Steps**:
+  1. Create Web Service on Render
+  2. Add the following Secrets in GitHub repository settings:
+     - `RENDER_API_KEY`: Render API key
+     - `RENDER_SERVICE_ID`: Render service ID
 
-### 4. **Docker 镜像构建**
-- **文件**: `.github/workflows/docker-build.yml`
-- **特点**: 构建并推送 Docker 镜像到 Docker Hub
-- **配置步骤**:
-  1. 创建 Docker Hub 账户
-  2. 在 GitHub 仓库设置中添加以下 Secrets:
-     - `DOCKER_USERNAME`: Docker Hub 用户名
-     - `DOCKER_PASSWORD`: Docker Hub 密码
+### 4. **Docker Image Build**
+- **File**: `.github/workflows/docker-build.yml`
+- **Features**: Build and push Docker image to Docker Hub
+- **Configuration Steps**:
+  1. Create Docker Hub account
+  2. Add the following Secrets in GitHub repository settings:
+     - `DOCKER_USERNAME`: Docker Hub username
+     - `DOCKER_PASSWORD`: Docker Hub password
 
-### 5. **完整 CI/CD 流水线**
-- **文件**: `.github/workflows/ci-cd.yml`
-- **特点**: 包含测试、构建和部署的完整流程
-- **配置步骤**:
-  1. 根据需要取消注释对应的部署步骤
-  2. 添加相应的 GitHub Secrets
+### 5. **Complete CI/CD Pipeline**
+- **File**: `.github/workflows/ci-cd.yml`
+- **Features**: Complete workflow including testing, building, and deployment
+- **Configuration Steps**:
+  1. Uncomment the deployment steps as needed
+  2. Add corresponding GitHub Secrets
 
-## 🔧 GitHub Secrets 配置
+## 🔧 GitHub Secrets Configuration
 
-### 如何添加 Secrets:
-1. 打开 GitHub 仓库页面
-2. 进入 **Settings** → **Secrets and variables** → **Actions**
-3. 点击 **New repository secret**
-4. 添加所需的 secret
+### How to add Secrets:
+1. Open GitHub repository page
+2. Go to **Settings** → **Secrets and variables** → **Actions**
+3. Click **New repository secret**
+4. Add the required secret
 
-### 获取各平台凭证：
+### Getting Platform Credentials:
 
 #### Heroku:
 ```bash
-# 安装 Heroku CLI
-# 登录
+# Install Heroku CLI
+# Login
 heroku login
 
-# 获取 API Key
+# Get API Key
 heroku auth:token
 
-# 创建应用
+# Create app
 heroku create your-app-name
 ```
 
 #### Railway:
-1. 登录 [Railway](https://railway.app/)
-2. 创建新项目
-3. 在项目设置中找到 API Token
-4. 创建服务后获取 Service ID
+1. Login to [Railway](https://railway.app/)
+2. Create new project
+3. Find API Token in project settings
+4. Get Service ID after creating service
 
 #### Render:
-1. 登录 [Render](https://render.com/)
-2. 创建 Web Service
-3. 在账户设置中获取 API Key
-4. 在服务设置中获取 Service ID
+1. Login to [Render](https://render.com/)
+2. Create Web Service
+3. Get API Key in account settings
+4. Get Service ID in service settings
 
 #### Docker Hub:
-1. 登录 [Docker Hub](https://hub.docker.com/)
-2. 在账户设置中创建访问令牌
-3. 使用用户名和令牌作为密码
+1. Login to [Docker Hub](https://hub.docker.com/)
+2. Create access token in account settings
+3. Use username and token as password
 
-## 🚀 使用方法
+## 🚀 Usage
 
-### 方法 1: 使用独立的部署工作流
-1. 选择要使用的部署平台对应的 `.yml` 文件
-2. 配置相应的 GitHub Secrets
-3. 推送代码到 master 分支触发部署
+### Method 1: Use Standalone Deployment Workflows
+1. Select the `.yml` file for the deployment platform you want to use
+2. Configure corresponding GitHub Secrets
+3. Push code to master branch to trigger deployment
 
-### 方法 2: 使用完整 CI/CD 流水线
-1. 编辑 `.github/workflows/ci-cd.yml`
-2. 取消注释要使用的部署步骤
-3. 配置相应的 GitHub Secrets
-4. 推送代码到 master 分支
+### Method 2: Use Complete CI/CD Pipeline
+1. Edit `.github/workflows/ci-cd.yml`
+2. Uncomment the deployment steps you want to use
+3. Configure corresponding GitHub Secrets
+4. Push code to master branch
 
-## 📝 工作流说明
+## 📝 Workflow Description
 
-### CI 工作流 (`.github/workflows/nodejs.yml`)
-- 运行测试
-- 生成代码覆盖率报告
-- 上传覆盖率报告作为产物
+### CI Workflow (`.github/workflows/nodejs.yml`)
+- Run tests
+- Generate code coverage report
+- Upload coverage report as artifact
 
-### 部署工作流
-- 运行测试确保代码质量
-- 安装依赖
-- 部署到指定平台
+### Deployment Workflows
+- Run tests to ensure code quality
+- Install dependencies
+- Deploy to specified platform
 
-### CI/CD 流水线
-- 测试和构建阶段
-- 部署阶段（仅在 master 分支）
-- 支持多种部署目标
+### CI/CD Pipeline
+- Test and build stage
+- Deployment stage (only on master branch)
+- Support multiple deployment targets
 
-## 🎯 最佳实践
+## 🎯 Best Practices
 
-1. **测试先行**: 所有部署工作流都会先运行测试
-2. **环境隔离**: 使用不同的环境变量管理不同环境
-3. **回滚机制**: 保留部署历史，便于快速回滚
-4. **监控告警**: 配置健康检查和错误监控
-5. **安全性**: 永远不要在代码中硬编码敏感信息
+1. **Test First**: All deployment workflows run tests first
+2. **Environment Isolation**: Use different environment variables for different environments
+3. **Rollback Mechanism**: Keep deployment history for quick rollback
+4. **Monitoring and Alerts**: Configure health checks and error monitoring
+5. **Security**: Never hardcode sensitive information in code
 
-## 🐛 故障排查
+## 🐛 Troubleshooting
 
-### 部署失败
-1. 检查 GitHub Actions 日志
-2. 验证 Secrets 配置是否正确
-3. 确认平台服务状态正常
+### Deployment Failure
+1. Check GitHub Actions logs
+2. Verify Secrets configuration is correct
+3. Confirm platform service status is normal
 
-### 测试失败
-1. 本地运行 `npm test` 确认测试通过
-2. 检查依赖版本兼容性
-3. 查看测试覆盖率报告
+### Test Failure
+1. Run `npm test` locally to confirm tests pass
+2. Check dependency version compatibility
+3. View test coverage report
 
-### 环境变量问题
-1. 确认所有必需的环境变量都已配置
-2. 检查变量名称拼写是否正确
-3. 验证变量值格式是否正确
+### Environment Variable Issues
+1. Confirm all required environment variables are configured
+2. Check variable name spelling is correct
+3. Verify variable value format is correct
 
-## 📚 相关资源
+## 📚 Related Resources
 
-- [GitHub Actions 文档](https://docs.github.com/en/actions)
-- [Heroku 文档](https://devcenter.heroku.com/)
-- [Railway 文档](https://docs.railway.app/)
-- [Render 文档](https://render.com/docs)
-- [Docker 文档](https://docs.docker.com/)
+- [GitHub Actions Documentation](https://docs.github.com/en/actions)
+- [Heroku Documentation](https://devcenter.heroku.com/)
+- [Railway Documentation](https://docs.railway.app/)
+- [Render Documentation](https://render.com/docs)
+- [Docker Documentation](https://docs.docker.com/)
 
-## 🔄 工作流触发条件
+## 🔄 Workflow Trigger Conditions
 
-所有部署工作流默认在以下情况下触发：
-- 推送到 `master` 分支
-- 创建 Pull Request（仅 CI 部分）
+All deployment workflows are triggered by default in the following situations:
+- Push to `master` branch
+- Create Pull Request (CI part only)
 
-可以通过修改 `.yml` 文件中的 `on` 部分来自定义触发条件。
+You can customize trigger conditions by modifying the `on` section in `.yml` files.

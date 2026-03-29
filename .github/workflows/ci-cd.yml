@@ -1,6 +1,6 @@
 name: CI/CD Pipeline
 
-# 触发规则：推送到master分支或创建PR时触发
+# Trigger rules: Triggered on push to master branch or when creating PR
 on:
   push:
     branches: [ master ]
@@ -8,7 +8,7 @@ on:
     branches: [ master ]
 
 jobs:
-  # 测试和构建作业
+  # Test and build job
   test-and-build:
     runs-on: ubuntu-latest
 
@@ -17,57 +17,57 @@ jobs:
         node-version: [20.x]
 
     steps:
-      # 1. 拉取仓库代码
+      # 1. Checkout repository code
       - uses: actions/checkout@v4
 
-      # 2. 配置Node.js环境
+      # 2. Setup Node.js environment
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
 
-      # 3. 安装项目依赖
+      # 3. Install project dependencies
       - name: Install dependencies
         run: npm ci
 
-      # 4. 运行代码检查
+      # 4. Run code linting
       - name: Run linter
         run: npm run lint --if-present
 
-      # 5. 运行测试并生成覆盖率报告
+      # 5. Run tests and generate coverage report
       - name: Run tests
         run: npm test -- --coverage
 
-      # 6. 归档代码覆盖率结果
+      # 6. Archive code coverage results
       - name: Archive code coverage results
         uses: actions/upload-artifact@v4
         with:
           name: code-coverage-report
           path: coverage/
 
-  # 部署作业（仅在master分支推送时执行）
+  # Deploy job (only runs on push to master branch)
   deploy:
     needs: test-and-build
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
 
     steps:
-      # 1. 拉取仓库代码
+      # 1. Checkout repository code
       - uses: actions/checkout@v4
 
-      # 2. 配置Node.js环境
+      # 2. Setup Node.js environment
       - name: Use Node.js 20.x
         uses: actions/setup-node@v4
         with:
           node-version: '20.x'
           cache: 'npm'
 
-      # 3. 安装项目依赖
+      # 3. Install project dependencies
       - name: Install dependencies
         run: npm ci
 
-      # 4. 部署到Heroku（取消注释以启用）
+      # 4. Deploy to Heroku (uncomment to enable)
       # - name: Deploy to Heroku
       #   uses: akhileshns/heroku-deploy@v3.13.15
       #   with:
@@ -75,14 +75,14 @@ jobs:
       #     heroku_app_name: ${{ secrets.HEROKU_APP_NAME }}
       #     heroku_email: ${{ secrets.HEROKU_EMAIL }}
 
-      # 5. 部署到Railway（取消注释以启用）
+      # 5. Deploy to Railway (uncomment to enable)
       # - name: Deploy to Railway
       #   uses: bervProject/railway-deploy@v1.0.0
       #   with:
       #     railway_token: ${{ secrets.RAILWAY_TOKEN }}
       #     service_id: ${{ secrets.RAILWAY_SERVICE_ID }}
 
-      # 6. 部署到Render（取消注释以启用）
+      # 6. Deploy to Render (uncomment to enable)
       # - name: Deploy to Render
       #   uses: johnbeynon/render-deploy-action@v0.0.8
       #   with:
@@ -90,7 +90,7 @@ jobs:
       #     api-key: ${{ secrets.RENDER_API_KEY }}
       #     wait-for-success: true
 
-      # 7. 构建并推送Docker镜像（取消注释以启用）
+      # 7. Build and push Docker image (uncomment to enable)
       # - name: Set up Docker Buildx
       #   uses: docker/setup-buildx-action@v3
       # - name: Login to Docker Hub
