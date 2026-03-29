@@ -1,0 +1,36 @@
+name: Deploy to Render
+
+# Trigger rules: Triggered on push to master branch
+on:
+  push:
+    branches: [ master ]
+
+jobs:
+  deploy:
+    # Runtime environment: Latest Ubuntu
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout repository code
+      - uses: actions/checkout@v4
+
+      # 2. Setup Node.js environment
+      - name: Use Node.js 20.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      # 3. Install project dependencies
+      - run: npm ci
+
+      # 4. Run tests (optional, ensure code quality)
+      - run: npm test
+
+      # 5. Deploy to Render
+      - name: Deploy to Render
+        uses: johnbeynon/render-deploy-action@v0.0.8
+        with:
+          service-id: ${{ secrets.RENDER_SERVICE_ID }}
+          api-key: ${{ secrets.RENDER_API_KEY }}
+          wait-for-success: true

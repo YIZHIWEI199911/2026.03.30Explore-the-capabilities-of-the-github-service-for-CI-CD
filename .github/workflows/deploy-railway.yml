@@ -1,0 +1,35 @@
+name: Deploy to Railway
+
+# Trigger rules: Triggered on push to master branch
+on:
+  push:
+    branches: [ master ]
+
+jobs:
+  deploy:
+    # Runtime environment: Latest Ubuntu
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout repository code
+      - uses: actions/checkout@v4
+
+      # 2. Setup Node.js environment
+      - name: Use Node.js 20.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      # 3. Install project dependencies
+      - run: npm ci
+
+      # 4. Run tests (optional, ensure code quality)
+      - run: npm test
+
+      # 5. Deploy to Railway
+      - name: Deploy to Railway
+        uses: bervProject/railway-deploy@v1.0.0
+        with:
+          railway_token: ${{ secrets.RAILWAY_TOKEN }}
+          service_id: ${{ secrets.RAILWAY_SERVICE_ID }}
